@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Lokasi - Istano Basa Pagaruyung</title>
+    <link rel="icon" type="image/png" href="assets/pagaruyung_logo.png">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    
+    <header>
+        <div class="logo">
+            <img src="assets/pagaruyung_logo.png" alt="Logo Istano Basa Pagaruyung" class="logo-img">
+            <span>Istano Basa Pagaruyung</span>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="profil.html">Profil & Edukasi</a></li>
+                <li><a href="fasilitas.html">Tiket & Sewa</a></li>
+                <li><a href="kontak.html" class="btn-nav">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    
+    <section class="container" style="padding-top: 120px;">
+        <h2 class="section-title">Peta Lokasi Destinasi</h2>
+        <div class="map-wrapper" style="margin-bottom: 50px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.6896231940984!2d100.6186832!3d-0.4716954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e2ab176df2e212b%3A0x6b80bc8f7ebbaec4!2sIstano%20Basa%20Pagaruyung!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <h2 class="section-title">Formulir Kontak & Pertanyaan</h2>
+        <form id="contactForm" class="form-card">
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input type="text" id="name" name="nama" placeholder="Masukkan nama Anda" required>
+                <small class="error-msg" id="nameError"></small>
+            </div>
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+                <small class="error-msg" id="emailError"></small>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan / Pertanyaan Wisata</label>
+                <textarea id="message" name="pesan" rows="4" placeholder="Tuliskan pertanyaan Anda..." required></textarea>
+                <small class="error-msg" id="messageError"></small>
+            </div>
+            <button type="submit" class="btn-primary">Kirim Pesan</button>
+        </form>
+
+        <!-- Notifikasi sukses (disembunyikan, muncul 3 detik setelah kirim) -->
+        <div id="formSuccess" class="success-alert" style="display:none;">
+            Terima kasih! Pesan Anda berhasil terkirim.
+        </div>
+
+        <!-- Pesan/pertanyaan yang dikirim tampil di sini, tepat di bawah form -->
+        <div id="messageList" style="margin-top:30px;"></div>
+    </section>
+
+   <footer style="background-color: var(--text-dark); color: white; padding: 40px 8% 20px; position: relative; z-index: 9999;">
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 20px; border-bottom: 1px solid #374151; padding-bottom: 20px; text-align: left;">
+        
+        
+        <div>
+            <h3 style="color: var(--accent); margin-bottom: 15px;">Istano Basa Pagaruyung</h3>
+            <p style="font-size: 14px; color: #9ca3af; line-height: 1.8;">Website ini saya bangun dengan tujuan untuk melestarikan keagungan budaya dan sejarah Minangkabau, serta membagikan informasi edukatif kepada wisatawan dan masyarakat luas.</p>
+        </div>
+        
+        
+        <div>
+            <h3 style="color: var(--accent); margin-bottom: 15px;">Tautan Cepat</h3>
+            <ul style="list-style: none; font-size: 14px; color: #9ca3af; line-height: 2;">
+                <li><a href="profil.html" style="color: #9ca3af; text-decoration: none; display: inline-block;">Sejarah & Arsitektur</a></li>
+                <li><a href="fasilitas.html" style="color: #9ca3af; text-decoration: none; display: inline-block;">Harga Tiket & Sewa</a></li>
+                <li><a href="kontak.html" style="color: #9ca3af; text-decoration: none; display: inline-block;">Lokasi & Kontak Saya</a></li>
+            </ul>
+        </div>
+        
+        
+        <div>
+            <h3 style="color: var(--accent); margin-bottom: 15px;">Sosial Media</h3>
+            <p style="font-size: 14px; color: #9ca3af; margin-bottom: 15px;">Temukan saya dan karya saya di platform berikut:</p>
+            
+            
+            <a href="https://www.instagram.com/diazoct_" target="_blank" style="background-color: #e1306c; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none; font-size: 14px; display: inline-block;">
+                 Instagram Saya
+            </a>
+        </div>
+    </div>
+    
+    
+    <div style="text-align: center; font-size: 13px; color: #9ca3af;">
+        <p>&copy; 2026 Portal Informasi Istano Basa Pagaruyung. Tugas Besar Web Diaz Oktani Dwi Putra.Di Lindungi Hak Cipta</p>
+    </div>
+</footer>
+ 
+    <script type="module" src="js/main.js"></script>
+
+    <script>
+    (function () {
+        var form = document.getElementById("contactForm");
+        var success = document.getElementById("formSuccess");
+        var list = document.getElementById("messageList");
+        var KEY = "pesanKontakPagaruyung";
+
+        function load() {
+            try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+            catch (e) { return []; }
+        }
+        function save(data) {
+            try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+        }
+
+        function render() {
+            list.innerHTML = "";
+            var data = load();
+            if (!data.length) return;
+
+            var h = document.createElement("h3");
+            h.textContent = "Pesan / Pertanyaan Wisata Anda";
+            h.style.margin = "0 0 15px";
+            list.appendChild(h);
+
+            data.slice().reverse().forEach(function (item) {
+                var card = document.createElement("div");
+                card.style.cssText = "background:#fff;border-left:4px solid #b91c1c;border-radius:8px;padding:16px 20px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.1);text-align:left;";
+
+                var who = document.createElement("strong");
+                who.textContent = item.name;
+
+                var meta = document.createElement("div");
+                meta.textContent = item.email + " \u2022 " + item.waktu;
+                meta.style.cssText = "font-size:13px;color:#6b7280;margin:2px 0 10px;";
+
+                var msg = document.createElement("p");
+                msg.textContent = item.message;
+                msg.style.cssText = "margin:0;line-height:1.6;word-break:break-word;white-space:pre-wrap;";
+
+                card.appendChild(who);
+                card.appendChild(meta);
+                card.appendChild(msg);
+                list.appendChild(card);
+            });
+        }
+
+        render();
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var message = document.getElementById("message").value.trim();
+
+            var nameErr = document.getElementById("nameError");
+            var emailErr = document.getElementById("emailError");
+            var msgErr = document.getElementById("messageError");
+            nameErr.textContent = emailErr.textContent = msgErr.textContent = "";
+
+            var ok = true;
+            if (name.length < 3) { nameErr.textContent = "Nama minimal 3 karakter."; ok = false; }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailErr.textContent = "Format email tidak valid."; ok = false; }
+            if (message.length < 10) { msgErr.textContent = "Pesan minimal 10 karakter."; ok = false; }
+            if (!ok) return;
+
+            var data = load();
+            data.push({
+                name: name,
+                email: email,
+                message: message,
+                waktu: new Date().toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" })
+            });
+            save(data);
+            render();
+
+            success.style.display = "block";
+            setTimeout(function () { success.style.display = "none"; }, 3000);
+            form.reset();
+        });
+    })();
+    </script>
+</body>
+</html>
