@@ -37,6 +37,8 @@
 
         <h2 class="section-title">Formulir Kontak & Pertanyaan</h2>
         <form id="contactForm" class="form-card">
+            <input type="hidden" name="access_key" value="92c9fe12-30e2-403f-9e2f-d078740a4e6b">
+<input type="hidden" name="subject" value="Pesan baru dari website Pagaruyung">
             <div class="form-group">
                 <label for="name">Nama Lengkap</label>
                 <input type="text" id="name" name="nama" placeholder="Masukkan nama Anda" required>
@@ -153,7 +155,7 @@
 
         render();
 
-        form.addEventListener("submit", function (e) {
+                form.addEventListener("submit", async function (e) {
             e.preventDefault();
 
             var name = document.getElementById("name").value.trim();
@@ -171,21 +173,45 @@
             if (message.length < 10) { msgErr.textContent = "Pesan minimal 10 karakter."; ok = false; }
             if (!ok) return;
 
-            var data = load();
-            data.push({
-                name: name,
-                email: email,
-                message: message,
-                waktu: new Date().toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" })
-            });
-            save(data);
-            render();
+            var btn = form.querySelector("button[type='submit']");
+            var labelAsli = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Mengirim...";
 
-            success.style.display = "block";
-            setTimeout(function () { success.style.display = "none"; }, 3000);
-            form.reset();
+            try {
+                var res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: { "Accept": "application/json" },
+                    body: new FormData(form)
+                });
+                var hasil = await res.json();
+                if (!hasil.success) throw new Error(hasil.message || "Gagal mengirim");
+
+                var data = load();
+                data.push({
+                    name: name,
+                    email: email,
+                    message: message,
+                    waktu: new Date().toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" })
+                });
+                save(data);
+                render();
+
+                success.textContent = "Terima kasih! Pesan Anda berhasil terkirim.";
+                success.style.background = "";
+                success.style.color = "";
+                form.reset();
+            } catch (err) {
+                success.textContent = "Maaf, pesan gagal terkirim. Silakan coba lagi.";
+                success.style.background = "#fee2e2";
+                success.style.color = "#991b1b";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = labelAsli;
+                success.style.display = "block";
+                setTimeout(function () { success.style.display = "none"; }, 3000);
+            }
         });
-    })();
     </script>
 </body>
 </html>
