@@ -30,34 +30,34 @@
     </header>
 
     
-    <section class="container" style="padding-top: 120px; min-height: 70vh;">
+    <section class="container" id="sitemap" style="padding-top: 120px; min-height: 70vh;">
         <style>
-            .sitemap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; text-align: left; }
-            .sitemap-col { border-top: 4px solid var(--primary); padding: 16px 4px 0; }
-            .sitemap-col h3 { margin: 0 0 4px; font-size: 18px; }
-            .sitemap-col h3 a { color: var(--text-dark); text-decoration: none; }
-            .sitemap-col h3 a:hover, .sitemap-col h3 a:focus-visible { color: var(--primary); text-decoration: underline; }
-            .sitemap-col .sitemap-file { display: block; font-size: 13px; color: #6b7280; margin-bottom: 12px; }
-            .sitemap-col ul { list-style: none; margin: 0; padding: 0; }
-            .sitemap-col li { font-size: 14px; line-height: 1.6; padding: 6px 0 6px 14px; border-left: 2px solid #e5e7eb; }
+            .sitemap-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+            .sitemap-grid .card { text-align: left; }
+            .sitemap-grid .card h3 { margin-bottom: 2px; }
+            .sitemap-grid .card h3 a { color: inherit; text-decoration: none; }
+            .sitemap-grid .card h3 a:hover, .sitemap-grid .card h3 a:focus-visible { text-decoration: underline; }
+            .sitemap-grid .sitemap-file { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
+            .sitemap-grid .card ul { list-style: none; }
+            .sitemap-grid .card li { font-size: 15px; padding-left: 12px; margin-bottom: 8px; border-left: 3px solid var(--accent); }
         </style>
         <h2 class="section-title">Peta Situs</h2>
         <p style="text-align: center; margin-bottom: 40px; color: var(--text-dark);">
             Susunan halaman dan isi website ini. Klik nama halaman untuk membukanya.
         </p>
-        <nav class="sitemap-grid" aria-label="Peta situs">
-            <div class="sitemap-col">
+        <div class="sitemap-grid">
+            <div class="card">
                 <h3><a href="index.html">Beranda</a></h3>
-                <span class="sitemap-file">index.html</span>
+                <p class="sitemap-file">index.html</p>
                 <ul>
                     <li>Ajakan menuju halaman profil</li>
                     <li>Video tur virtual (YouTube)</li>
                     <li>Audio musik saluang</li>
                 </ul>
             </div>
-            <div class="sitemap-col">
+            <div class="card">
                 <h3><a href="profil.html">Profil &amp; Edukasi</a></h3>
-                <span class="sitemap-file">profil.html</span>
+                <p class="sitemap-file">profil.html</p>
                 <ul>
                     <li>Sejarah kebesaran Pagaruyung</li>
                     <li>Arsitektur: 3 lantai dan rangkiang</li>
@@ -65,24 +65,24 @@
                     <li>Artikel budaya: gonjong dan ukiran</li>
                 </ul>
             </div>
-            <div class="sitemap-col">
+            <div class="card">
                 <h3><a href="fasilitas.html">Tiket &amp; Sewa</a></h3>
-                <span class="sitemap-file">fasilitas.html</span>
+                <p class="sitemap-file">fasilitas.html</p>
                 <ul>
                     <li>Tiket masuk utama</li>
                     <li>Sewa baju adat</li>
                 </ul>
             </div>
-            <div class="sitemap-col">
+            <div class="card">
                 <h3><a href="kontak.html">Kontak &amp; Lokasi</a></h3>
-                <span class="sitemap-file">kontak.html</span>
+                <p class="sitemap-file">kontak.html</p>
                 <ul>
                     <li>Peta lokasi (Google Maps)</li>
                     <li>Formulir kontak dan pertanyaan</li>
                     <li>Daftar pesan terkirim</li>
                 </ul>
             </div>
-        </nav>
+        </div>
     </section>
 
     
